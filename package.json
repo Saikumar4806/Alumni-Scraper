@@ -1,0 +1,13 @@
+{
+  "name": "uoh-alumni-scraper",
+  "version": "1.0.0",
+  "description": "University of Hyderabad Alumni Directory Scraper",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "puppeteer": "^21.5.0"
+  }
+} 

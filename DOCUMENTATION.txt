@@ -1,0 +1,121 @@
+# Project Documentation: Alumni Data Scraper
+
+## 1. Introduction (Why)
+
+This project is designed to automate the process of collecting alumni information from the University of Hyderabad's alumni portal (`alumni.uohyd.ac.in`). Manually gathering this data is time-consuming and repetitive. This tool provides a simple web interface to trigger a scraping process that extracts and stores the data for a specified graduation year, making it easily accessible for analysis or other purposes.
+
+## 2. Project Overview (What)
+
+The project consists of a web application with two main parts:
+
+*   **Frontend**: A simple web page where a user can enter a graduation year and initiate the data scraping process. It also displays the scraped alumni data.
+*   **Backend**: A Node.js server that handles the scraping request. It uses Puppeteer to launch a web browser, log into the alumni portal, navigate to the correct page, extract the alumni details, and save them into a JSON file.
+
+### Key Features:
+*   Automated login to the alumni portal.
+*   Navigation to the specific graduation year page.
+*   Scraping of alumni names and locations.
+*   Storage of data in a structured JSON format.
+*   Simple user interface to trigger the process.
+
+## 3. Technical Details (How)
+
+### 3.1. Technologies Used
+
+*   **Backend**:
+    *   **Node.js**: A JavaScript runtime for building the server-side application.
+    *   **Express.js**: A web application framework for Node.js, used to create the API endpoints.
+    *   **Puppeteer**: A Node library that provides a high-level API to control Chrome/Chromium over the DevTools Protocol. It is used for web scraping.
+    *   **fs (File System)**: A Node.js module for interacting with the file system, used to save the scraped data.
+
+*   **Frontend**:
+    *   **HTML**: The standard markup language for creating the web page structure.
+    *   **CSS**: Used for styling the user interface.
+    *   **JavaScript (Fetch API)**: Used to make requests from the frontend to the backend API.
+
+### 3.2. Project Structure
+
+```
+/
+|-- public/
+|   |-- index.html          # Main user interface
+|   |-- script.js           # Frontend logic to interact with the backend
+|   |-- styles.css          # Styling for the UI
+|   |-- alumni_data_*.json  # Scraped data files
+|
+|-- node_modules/           # Project dependencies (created after `npm install`)
+|
+|-- server.js               # The backend Express server and scraping logic
+|-- package.json            # Project metadata and dependencies
+|-- README.txt              # Basic project information
+|-- DOCUMENTATION.txt       # This file
+```
+
+### 3.3. Application Flowchart
+
+Here is a textual representation of the application's workflow:
+
+1.  **User Action**:
+    *   User opens `index.html` in their browser.
+    *   Enters a graduation year into the input field.
+    *   Clicks the "Scrape Data" button.
+
+2.  **Frontend (`script.js`)**:
+    *   An event listener on the button triggers a function.
+    *   This function reads the year from the input field.
+    *   It makes a `fetch` request to the backend API endpoint: `GET /scrape?year=<YEAR>`.
+
+3.  **Backend (`server.js`)**:
+    *   The Express server receives the request at the `/scrape` endpoint.
+    *   It extracts the `year` from the request query parameters.
+    *   It calls the `scrapeAlumniData(year)` async function.
+
+4.  **Scraping Process (`scrapeAlumniData` function)**:
+    *   **Launch Browser**: Puppeteer launches a new Chromium browser instance.
+    *   **Login**:
+        *   Navigates to the alumni portal URL.
+        *   Enters the predefined email and password credentials.
+        *   Clicks the login button and waits for navigation to complete.
+    *   **Navigate to Year**:
+        *   Searches for the HTML element corresponding to the requested year.
+        *   Clicks on the year to filter the alumni list.
+    *   **Scrape Data**:
+        *   Iterates through the different sub-categories within that year.
+        *   For each sub-category, it iterates through the list of alumni members.
+        *   Extracts the name and location for each member.
+        *   Pushes the extracted data into an array.
+    *   **Go Back**: Navigates back to the list of sub-categories to continue the process.
+    *   **Close Browser**: Once all data is scraped, the browser is closed.
+
+5.  **Data Storage**:
+    *   The `fs` module is used to write the array of alumni data into a new JSON file.
+    *   The file is named `alumni_data_<YEAR>.json` and saved in the `public` directory.
+
+6.  **Backend Response**:
+    *   The backend sends a JSON response back to the frontend indicating success or failure.
+    *   If successful, the response includes the scraped data.
+
+7.  **Frontend Display**:
+    *   The frontend receives the response.
+    *   If successful, it parses the JSON data and dynamically creates HTML elements to display the alumni list on the web page.
+    *   If an error occurs, it displays an alert message.
+
+## 4. How to Run the Project
+
+1.  **Install Dependencies**: Open a terminal in the project root directory and run the command:
+    ```
+    npm install
+    ```
+2.  **Start the Server**: In the same terminal, run:
+    ```
+    node server.js
+    ```
+3.  **Access the Application**: Open a web browser and navigate to:
+    ```
+    http://localhost:3000
+    ```
+4.  **Use the Application**:
+    *   Enter a valid graduation year (e.g., 1984).
+    *   Click "Scrape Data".
+    *   Wait for the process to complete. A new browser window will open and perform the scraping automatically.
+    *   The scraped data will be displayed on the page and saved in a JSON file in the `public` folder.

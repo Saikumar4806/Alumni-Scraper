@@ -1,0 +1,28 @@
+Required Software and Installation Commands
+=========================================
+
+1. Install Node.js
+-----------------
+Download and install Node.js from: https://nodejs.org/
+Choose the LTS (Long Term Support) version
+
+2. Verify Node.js Installation
+-----------------------------
+node --version
+npm --version
+
+3. Install Project Dependencies
+-----------------------------
+npm install express
+npm install puppeteer
+
+4. Alternative: Install All Dependencies at Once
+----------------------------------------------
+npm install
+
+5. Start the Application
+-----------------------
+npm start
+
+Note: Make sure you have a stable internet connection while installing dependencies.
+The installation process may take a few minutes depending on your internet speed. 
